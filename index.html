@@ -91,7 +91,41 @@ h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.6px}
 @keyframes flt{0%{transform:translate(-50%,-30%);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-170%);opacity:0}}
 /* mascot */
 .pet{display:flex;align-items:center;gap:12px;margin-top:8px}
-.petbtn{position:relative;width:104px;height:104px;flex:none}
+.petbtn{position:relative;width:185px;height:195px;flex:none;margin-left:-14px}
+.petside{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.coins{display:flex;align-items:center;gap:5px;background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:6px 12px 6px 8px;font-weight:800;font-size:15px}
+.shopfab{right:auto;left:max(20px,calc(50% - 260px))}
+.fab.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.mrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .info{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 0}
+.mrow .emoji{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.mrow .nm{font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mt{font-size:12px;color:var(--muted)}
+.mrow .mini{width:34px;height:34px}
+.mrow .mini.del{color:#e5484d}
+.mrow .mini.del.ask{width:auto;padding:0 10px;background:#e5484d;color:#fff;font-size:13px}
+.mlist{margin:4px 0 16px}
+.sublbl{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:6px}
+.mrow .mini.ed{color:var(--accent)}
+.coins .ci{font-size:19px;line-height:1}
+.coins.static{box-shadow:none;background:var(--soft)}
+.coins.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.shophead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.shophead h2{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tile{position:relative;background:var(--soft);border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tile .ic{font-size:34px;line-height:1.15}
+.tile .nm{font-size:13px;font-weight:650}
+.tile .pr{font-size:12px;font-weight:700;color:var(--muted)}
+.tile.locked .ic{filter:grayscale(.5);opacity:.65}
+.tile.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.tile.on .pr{color:var(--accent)}
+.tile.ask{box-shadow:inset 0 0 0 2px #f6c343}
+.tile.ask .pr{color:#c99a12}
+.petbody canvas{position:absolute;inset:0;width:100%;height:100%}
+.petbody.is3d,.petbody.is3d.hop,.petbody.is3d.cheer{animation:none}
+.petbody.is3d>img,.petbody.is3d>.petfb,.petbody.is3d>.petmood{display:none}
 .petbtn::before{content:'';position:absolute;left:18px;right:18px;bottom:2px;height:12px;border-radius:50%;background:rgba(0,0,0,.09)}
 .petbody{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
 .petbody img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
@@ -102,15 +136,15 @@ h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.6px}
 @keyframes hop{30%{transform:translateY(-14px) scale(.95,1.06)}65%{transform:translateY(0) scale(1.06,.94)}}
 .petbody.cheer{animation:cheer .9s ease-in-out}
 @keyframes cheer{20%{transform:translateY(-18px) rotate(-8deg)}45%{transform:translateY(0)}65%{transform:translateY(-10px) rotate(8deg)}}
-.bubble{position:relative;flex:1;min-width:0;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--shadow)}
+.bubble{position:relative;max-width:100%;background:var(--card);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow)}
 .bubble::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--card)}
 .pethead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pethead b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv{font-size:12px;font-weight:800;color:var(--accent);flex:none}
-.say{font-size:14px;color:var(--muted);margin:3px 0 7px;line-height:1.35;min-height:19px}
+.say{font-size:13px;color:var(--muted);margin:2px 0 5px;line-height:1.3;min-height:17px}
 .say.new{animation:fadeup .35s}
 @keyframes fadeup{0%{opacity:0;transform:translateY(4px)}}
-.hearts{display:flex;gap:3px;font-size:14px}
+.hearts{display:flex;gap:2px;font-size:12px}
 .hearts span{filter:grayscale(1);opacity:.3;transition:.3s}
 .hearts span.on{filter:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.petbody,.main.full::before,.main.full::after{animation:none}}
@@ -186,16 +220,19 @@ h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.6px}
   <button class="petbtn" id="petBtn" aria-label="Pet the mascot">
     <div class="petbody" id="petBody"><img id="petImg" alt="" hidden><span class="petfb" id="petFb">🐱</span><span class="petmood" id="petMood"></span></div>
   </button>
-  <div class="bubble">
-    <div class="pethead"><b id="petName"></b><span class="lv" id="petLv"></span></div>
-    <div class="say" id="petSay"></div>
-    <div class="hearts" id="petHearts"></div>
+  <div class="petside">
+    <div class="bubble">
+      <div class="pethead"><b id="petName"></b><span class="lv" id="petLv"></span></div>
+      <div class="say" id="petSay"></div>
+      <div class="hearts" id="petHearts"></div>
+    </div>
   </div>
 </section>
 
 <main class="wrap" id="list"></main>
 
-<button class="fab" id="addBtn" aria-label="Add habit">+</button>
+<button class="fab shopfab" id="coinBtn" aria-label="Wardrobe"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg></button>
+<button class="fab" id="addBtn" aria-label="Add or edit habits">+</button>
 <div class="toast" id="toast"></div>
 <div id="fx" aria-hidden="true"></div>
 
@@ -205,6 +242,8 @@ h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.6px}
 <div class="sheet" id="sheet">
   <div class="grab"></div>
   <h2 id="sheetTitle">New habit</h2>
+  <div id="existWrap"><span class="l sublbl">Edit an existing habit</span><div class="chips" id="exist"></div>
+    <span class="l sublbl">Or start from a suggestion</span></div>
   <div class="chips" id="suggest"></div>
 
   <div class="field"><span class="l">Name</span>
@@ -238,6 +277,23 @@ h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.6px}
   <button class="primary" id="fSave">Save</button>
   <div class="moverow" id="fMove"><button class="secondary" data-m="-1">↑ Move up</button><button class="secondary" data-m="1">↓ Move down</button></div>
   <button class="danger" id="fDelete">Delete habit</button>
+</div>
+
+<!-- Manage habits (opened by the + button) -->
+<div class="sheet" id="manage">
+  <div class="grab"></div>
+  <h2>Your habits</h2>
+  <button class="primary" id="mNew">＋ New habit</button>
+  <div class="mlist" id="mList"></div>
+</div>
+
+<!-- Wardrobe / shop -->
+<div class="sheet" id="shop">
+  <div class="grab"></div>
+  <div class="shophead"><h2>Wardrobe</h2><span class="coins static"><span class="ci">🪙</span><b id="shopCoins">0</b></span></div>
+  <div class="seg" id="shopTabs"><button data-cat="head">🎩 Head</button><button data-cat="face">👓 Face</button><button data-cat="neck">🧣 Neck</button></div>
+  <div class="tiles" id="shopTiles"></div>
+  <div class="hint">Finish every habit of a day to earn <b>5 🪙</b>. Every item costs <b>10 🪙</b>. Tap an item to buy it, tap again to put it on or take it off.</div>
 </div>
 
 <!-- Menu -->
@@ -310,11 +366,32 @@ function mk(p) {
     target: p.target || 1, amount: p.amount || null, unit: p.unit || '',
     every: p.every || 1, anchor: iso(weekStart(today())) };
 }
+const DATA_V = 1;   // bump when a migration is added to norm()
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.habits)) return s; } catch (e) {}
-  return { habits: PRESETS.slice(0, DEFAULT_COUNT).map(mk), log: {} };
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); const s = JSON.parse(raw); if (s && Array.isArray(s.habits)) return s; } catch (e) {}
+  // unreadable data is never thrown away: keep a copy before starting fresh
+  if (raw) try { localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (e) {}
+  return { habits: PRESETS.slice(0, DEFAULT_COUNT).map(mk), log: {}, v: DATA_V };
 }
 let S = load();
+// Brings any saved data up to the current shape; called whenever S is replaced (load, import, cloud pull).
+// Rules: only add fields with defaults; to change existing data add a step `if (v < N) {...}` and bump DATA_V.
+function norm() {
+  const v = S.v || 0;
+  if (v < DATA_V) { try { localStorage.setItem(KEY + '.before-v' + DATA_V, JSON.stringify(S)); } catch (e) {} }  // backup before migrating
+  // v0 -> v1: wardrobe fields
+  if (typeof S.coins !== 'number') S.coins = 30;          // starter coins so the wardrobe can be tried right away
+  S.paid = S.paid || {};                                   // { 'YYYY-MM-DD': 1 } days already rewarded
+  S.owned = S.owned || [];
+  S.equip = Object.assign({head: null, face: null, neck: null}, S.equip);
+  S.log = S.log || {};
+  // (future steps go here: if (v < 2) { ... })
+  if (v < DATA_V) S.v = DATA_V;
+}
+norm();
+// ask the browser not to evict our storage when the phone runs low on space
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 // quiet = don't mark as a new change (used at startup and when taking data from the cloud)
 function save(quiet) {
   if (!quiet) S.updatedAt = Date.now();
@@ -326,7 +403,6 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 
 let cur = today();
 let lastToday = iso(today());
-const redo = {};      // "habitId|periodKey" -> number of redo steps available
 let pendingFx = null;  // sparkle burst to play after the next render
 
 const pkey = (h, d) => h.type === 'weekly' ? 'W' + iso(weekStart(d)) : iso(d);
@@ -395,7 +471,7 @@ function scheduleLabel(h) {
 
 /* ---------- render ---------- */
 function card(h, locked) {
-  const c = getC(h, cur), done = c >= h.target, k = h.id + '|' + pkey(h, cur);
+  const c = getC(h, cur), done = c >= h.target;
   let meta = h.target > 1 || !h.amount ? `${c}/${h.target}${!h.amount && h.unit ? ' ' + esc(h.unit) : ''}` : '';
   if (h.amount) meta += (meta ? ' · ' : '') + `${fmtAmt(c * h.amount, h.unit)} / ${fmtAmt(h.target * h.amount, h.unit)}`;
   if (h.type === 'weekly') meta += ' this week' + (every(h) > 1 ? ` · every ${every(h)} wks` : '');
@@ -415,7 +491,7 @@ function card(h, locked) {
     <div class="ctrls">
       <div class="minis">
         <button class="mini" data-act="dec" data-id="${h.id}" aria-label="Reduce" ${locked || !c ? 'disabled' : ''}>−</button>
-        <button class="mini" data-act="redo" data-id="${h.id}" aria-label="Redo" ${locked || !redo[k] ? 'disabled' : ''}>↻</button>
+        <button class="mini" data-act="reset" data-id="${h.id}" aria-label="Reset to 0" ${locked || !c ? 'disabled' : ''}>↺</button>
       </div>
       <button class="main ${done ? 'full' : ''}" data-act="inc" data-id="${h.id}" aria-label="Tick" ${locked ? 'disabled' : ''}
         style="--c:${h.color};color:${done ? '#fff' : h.color};background:${done ? h.color : tint(h.color, .08)}">
@@ -521,9 +597,11 @@ function say(t) {
   const el = $('#petSay'); el.textContent = t;
   el.classList.remove('new'); void el.offsetWidth; el.classList.add('new');
 }
-function petReact(kind, text) {
+// action = 3D animation name (see ACTIONS in the module script); CSS hop/cheer is the fallback without 3D
+function petReact(kind, text, action) {
   const b = $('#petBody');
-  b.classList.remove('hop', 'cheer'); void b.offsetWidth; b.classList.add(kind);
+  if (window.pet3d) window.pet3d.play(action || (kind === 'cheer' ? 'done' : 'tick'));
+  else { b.classList.remove('hop', 'cheer'); void b.offsetWidth; b.classList.add(kind); }
   if (text) { say(text); petSayLock = Date.now() + 4000; }
 }
 $('#petBody').addEventListener('animationend', e => e.currentTarget.classList.remove('hop', 'cheer'));
@@ -536,8 +614,72 @@ function renderPet() {
   $('#petLv').textContent = `Lv ${1 + Math.floor(xp / 10)}`;
   const on = Math.round(dayProgress(today()) * 5);
   $('#petHearts').innerHTML = [0,1,2,3,4].map(i => `<span class="${i < on ? 'on' : ''}">💖</span>`).join('');
+  if (window.pet3d) window.pet3d.setEquip(S.equip);
 }
-$('#petBtn').onclick = () => { petReact('hop', pick(MOODS[petMood || 'idle'].say)); burst($('#petBtn'), accent(), false); buzz(); };
+window.getEquip = () => S.equip;          // read by the 3D module once the model is loaded
+
+/* ---------- wardrobe ---------- */
+const DAY_REWARD = 5;
+// 3D look of each item is built in the module script (BUILD), or later loaded from mascot/acc/<id>.glb
+const PRICE = 10;   // every accessory costs the same
+const ITEMS = [   // ids must never change (they're saved in S.owned / S.equip); 3D file: mascot/acc/<id>.glb
+  {id: 'partyhat', cat: 'head', name: 'Party hat',      icon: '🥳'},
+  {id: 'bow',      cat: 'head', name: 'Pink bow',       icon: '🎀'},
+  {id: 'flowers',  cat: 'head', name: 'Flower crown',   icon: '🌼'},
+  {id: 'crown',    cat: 'head', name: 'Crown',          icon: '👑'},
+  {id: 'tophat',   cat: 'head', name: 'Top hat',        icon: '🎩'},
+  {id: 'beanie',   cat: 'head', name: 'Beanie',         icon: '🧶'},
+  {id: 'glasses',  cat: 'face', name: 'Blue glasses',   icon: '👓'},
+  {id: 'hearts',   cat: 'face', name: 'Heart shades',   icon: '😍'},
+  {id: 'readers',  cat: 'face', name: 'Reading glasses',icon: '🤓'},
+  {id: 'star',     cat: 'face', name: 'Star eyes',      icon: '🤩'},
+  {id: 'mustache', cat: 'face', name: 'Mustache',       icon: '🥸'},
+  {id: 'scarf',    cat: 'neck', name: 'Cozy scarf',     icon: '🧣'},
+  {id: 'bell',     cat: 'neck', name: 'Bell collar',    icon: '🔔'},
+  {id: 'bowtie',   cat: 'neck', name: 'Bow tie',        icon: '🦋'},
+  {id: 'dollar',   cat: 'neck', name: 'Dollar chain',   icon: '💲'},
+  {id: 'lchain',   cat: 'neck', name: 'L chain',        icon: '🔗'},
+].map(i => ({...i, price: PRICE}));
+let shopCat = 'head', askBuy = null;
+function drawShop() {
+  $('#shopCoins').textContent = S.coins;
+  document.querySelectorAll('#shopTabs button').forEach(b => b.classList.toggle('sel', b.dataset.cat === shopCat));
+  const eq = S.equip[shopCat];
+  const tiles = [`<button class="tile ${eq ? '' : 'on'}" data-item=""><span class="ic">∅</span><span class="nm">Nothing</span><span class="pr">${eq ? '' : 'Wearing'}</span></button>`];
+  for (const it of ITEMS.filter(i => i.cat === shopCat)) {
+    const own = S.owned.includes(it.id), on = eq === it.id, ask = askBuy === it.id;
+    const pr = on ? 'Wearing ✓' : own ? 'Owned' : ask ? `Buy? 🪙${it.price}` : `🪙 ${it.price}`;
+    tiles.push(`<button class="tile ${own ? '' : 'locked'} ${on ? 'on' : ''} ${ask ? 'ask' : ''}" data-item="${it.id}">
+      <span class="ic">${it.icon}</span><span class="nm">${esc(it.name)}</span><span class="pr">${pr}</span></button>`);
+  }
+  $('#shopTiles').innerHTML = tiles.join('');
+}
+function wear(cat, id) { S.equip[cat] = id; save(); renderPet(); drawShop(); }
+$('#coinBtn').onclick = () => { askBuy = null; drawShop(); openSheet('#shop'); };
+$('#shopTabs').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { shopCat = b.dataset.cat; askBuy = null; drawShop(); } };
+$('#shopTiles').onclick = e => {
+  const t = e.target.closest('[data-item]'); if (!t) return;
+  const it = ITEMS.find(i => i.id === t.dataset.item);
+  if (!it) { askBuy = null; wear(shopCat, null); return; }
+  if (S.owned.includes(it.id)) {
+    askBuy = null;
+    const on = S.equip[it.cat] !== it.id;
+    wear(it.cat, on ? it.id : null);
+    if (on) petReact('cheer', `${it.icon} Do I look cute?`, 'done');
+    return;
+  }
+  if (S.coins < it.price) {
+    toast(`Need ${it.price - S.coins} more 🪙`); t.classList.add('shake'); setTimeout(() => t.classList.remove('shake'), 400); return;
+  }
+  if (askBuy !== it.id) { askBuy = it.id; drawShop(); return; }   // first tap asks, second tap buys
+  askBuy = null; S.coins -= it.price; S.owned.push(it.id);
+  burst(t, '#f6c343', true, `-${it.price} 🪙`); buzz([15, 40, 25]);
+  wear(it.cat, it.id);
+  petReact('cheer', `${it.icon} I love it, thank you! 💖`, 'done');
+};
+const isDrink = h => /water|drink|tea|coffee|juice|wasser|trink|tee|kaffee/i.test(h.name) ||
+  /^(ml|cl|l|cups?|glass(es)?|gläser|glas)$/i.test(h.unit || '') || ['💧', '🥤', '🍵', '☕', '🧃', '🫖', '🧋'].includes(h.emoji);
+$('#petBtn').onclick = () => { petReact('hop', pick(MOODS[petMood || 'idle'].say), 'wave'); burst($('#petBtn'), accent(), false); buzz(); };
 
 /* ---------- color palettes ---------- */
 const PALETTES = [['', 'Peach', '#fff7f3', '#ff6b8b'], ['pastel', 'Pastel', '#f6f4ff', '#9b8cff'], ['pink', 'Pink', '#fff0f5', '#ff4f8b'], ['green', 'Green', '#f2f8f2', '#3fb27f']];
@@ -576,7 +718,7 @@ async function pull() {
     if (error) throw error;
     const remoteT = data ? Date.parse(data.updated_at) : 0;
     if (data && data.data && Array.isArray(data.data.habits) && remoteT > (S.updatedAt || 0)) {
-      S = data.data; S.updatedAt = remoteT; save(true); applyPalette(); render(); setCloud('ok');
+      S = data.data; norm(); S.updatedAt = remoteT; save(true); applyPalette(); render(); setCloud('ok');
     } else if (!data || (S.updatedAt || 0) > remoteT) await push();
     else setCloud('ok');
   } catch (e) { console.warn('pull failed', e); setCloud(navigator.onLine ? 'error' : 'offline'); }
@@ -612,28 +754,36 @@ function toast(msg) {
 }
 function act(id, a) {
   const h = S.habits.find(x => x.id === id); if (!h || cur > today()) return;
-  const k = id + '|' + pkey(h, cur), c = getC(h, cur);
-  const before = dayProgress(today());
+  const c = getC(h, cur);
+  const before = dayProgress(cur);
   const fxFor = () => ({id, color: h.color, big: c + 1 === h.target,
     label: h.amount ? '+' + fmtAmt(h.amount, h.unit) : h.target > 1 ? '+1' : ''});
   if (a === 'inc') {
-    if (h.target === 1 && c >= 1) { buzz(5); petReact('hop'); return; }
-    setC(h, cur, c + 1); redo[k] = 0; pendingFx = fxFor();
+    if (h.target === 1 && c >= 1) { buzz(5); petReact('hop', null, 'wave'); return; }
+    setC(h, cur, c + 1); pendingFx = fxFor();
     if (c + 1 === h.target) {
       buzz([15, 40, 25]); toast(`${h.emoji} ${h.name} — done!`);
-      petReact('cheer', `${h.emoji} ${h.name} done! ${pick(CHEERS)}`);
-    } else { buzz(); petReact('hop'); }
+      petReact('cheer', `${h.emoji} ${h.name} done! ${pick(CHEERS)}`, isDrink(h) ? 'drink' : 'done');
+    } else { buzz(); petReact('hop', null, isDrink(h) ? 'drink' : 'tick'); }
   } else if (a === 'dec') {
     if (c <= 0) return;
-    setC(h, cur, c - 1); redo[k] = (redo[k] || 0) + 1; buzz(8);
-  } else if (a === 'redo') {
-    if (!redo[k]) return;
-    setC(h, cur, c + 1); redo[k]--; pendingFx = fxFor(); buzz(); petReact('hop');
+    setC(h, cur, c - 1); buzz(8);
+  } else if (a === 'reset') {
+    if (c <= 0) return;
+    setC(h, cur, 0); buzz([10, 30, 10]); toast(`${h.emoji} ${h.name} reset to 0`);
   }
   render();
-  if (before < 1 && dayProgress(today()) >= 1) {
-    petReact('cheer', pick(MOODS.party.say));
+  if (before < 1 && dayProgress(cur) >= 1) {
+    petReact('cheer', pick(MOODS.party.say), 'party');
     setTimeout(() => burst($('#petBtn'), accent(), true), 250);
+    const d = iso(cur);
+    if (!S.paid[d]) {                                      // each day pays out only once (no tick/untick farming)
+      S.paid[d] = 1; S.coins += DAY_REWARD; save(); renderPet();
+      setTimeout(() => {
+        const b = $('#coinBtn'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+        burst(b, '#f6c343', true, `+${DAY_REWARD} 🪙`); toast(`+${DAY_REWARD} 🪙 for a perfect day!`);
+      }, 700);
+    }
   }
 }
 
@@ -661,14 +811,17 @@ $('#picks').innerHTML = PICKS.map(e => `<button data-e="${e}">${e}</button>`).jo
 $('#fColors').innerHTML = COLORS.map(c => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="color"></button>`).join('');
 $('#fDays').innerHTML = DOW.map((d, i) => `<button data-i="${i}">${d}</button>`).join('');
 
-function openEdit(id) {
+function openEdit(id, fromManage) {
   const h = id ? S.habits.find(x => x.id === id) : null;
   edit = h ? {...h, days: [...h.days]} : mk({name: '', emoji: '✨', color: COLORS[S.habits.length % COLORS.length]});
-  edit.isNew = !h;
+  edit.isNew = !h; edit.fromManage = !!fromManage;
+  $('#manage').classList.remove('open');
   edit.every = edit.every || 1;
   edit.anchor = edit.anchor || iso(weekStart(today()));
   $('#sheetTitle').textContent = h ? 'Edit habit' : 'New habit';
   $('#suggest').style.display = h ? 'none' : '';
+  $('#existWrap').style.display = h || !S.habits.length ? 'none' : '';
+  $('#exist').innerHTML = S.habits.map(x => `<button class="chip" data-x="${x.id}">${esc(x.emoji)} ${esc(x.name)}</button>`).join('');
   $('#fDelete').style.display = h ? '' : 'none';
   $('#fMove').style.display = h ? '' : 'none';
   fillForm();
@@ -718,6 +871,7 @@ $('#suggest').onclick = e => {
   Object.assign(edit, {name: p.name, emoji: p.emoji, color: p.color, type: p.type, days: p.days ? [...p.days] : [0,1,2,3,4,5,6], target: p.target, amount: p.amount || null, unit: p.unit || '', every: p.every || 1});
   fillForm();
 };
+$('#exist').onclick = e => { const b = e.target.closest('[data-x]'); if (b) openEdit(b.dataset.x, edit.fromManage); };
 $('#picks').onclick = e => { const b = e.target.closest('[data-e]'); if (b) { fEmoji.value = b.dataset.e; preview(); } };
 $('#fColors').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { edit.color = b.dataset.c; drawPickers(); } };
 $('#fType').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { readForm(); edit.type = b.dataset.v; drawPickers(); } };
@@ -740,16 +894,18 @@ $('#fSave').onclick = () => {
   readForm();
   if (!edit.name) { fName.classList.add('shake'); fName.focus(); setTimeout(() => fName.classList.remove('shake'), 400); return; }
   if (edit.type === 'custom' && !edit.days.length) { const el = $('#fDays'); el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400); return; }
-  const {isNew, ...h} = edit;
+  const {isNew, fromManage, ...h} = edit;
   if (isNew) S.habits.push(h);
   else S.habits[S.habits.findIndex(x => x.id === h.id)] = h;
   save(); closeSheets(); render();
   if (isNew) toast(`${h.emoji} ${h.name} added`);
+  if (fromManage) openManage();
 };
 $('#fDelete').onclick = () => {
   if (!confirm(`Delete "${edit.name}" and its history?`)) return;
   S.habits = S.habits.filter(x => x.id !== edit.id); delete S.log[edit.id];
   save(); closeSheets(); render();
+  if (edit.fromManage) openManage();
 };
 $('#fMove').onclick = e => {
   const b = e.target.closest('[data-m]'); if (!b) return;
@@ -758,7 +914,45 @@ $('#fMove').onclick = e => {
   [S.habits[i], S.habits[j]] = [S.habits[j], S.habits[i]];
   save(); render(); buzz(8);
 };
-$('#addBtn').onclick = () => openEdit(null);
+
+/* ---------- manage habits (+ button): add, edit, reorder, delete ---------- */
+let askDel = null;
+function when(h) {
+  if (h.type === 'weekly') return `${h.target}× ${every(h) > 1 ? `every ${every(h)} weeks` : 'a week'}`;
+  const t = h.target > 1 ? `${h.target}× ` : '';
+  if (h.type === 'custom') return t + h.days.map(i => DOW[i]).join(' ');
+  return t + 'daily';
+}
+function drawManage() {
+  const n = S.habits.length;
+  $('#mList').innerHTML = n ? S.habits.map((h, i) => `<div class="mrow" data-id="${h.id}">
+    <button class="info" data-me="${h.id}"><div class="emoji" style="background:${tint(h.color, .16)}">${esc(h.emoji)}</div>
+      <div style="min-width:0"><div class="nm">${esc(h.name)}</div><div class="mt">${when(h)}${h.amount ? ' · ' + fmtAmt(h.amount, h.unit) + ' per tap' : ''}</div></div></button>
+    <button class="mini ed" data-me="${h.id}" aria-label="Edit">✎</button>
+    <button class="mini" data-mm="-1" data-id="${h.id}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button>
+    <button class="mini" data-mm="1" data-id="${h.id}" aria-label="Move down" ${i < n - 1 ? '' : 'disabled'}>↓</button>
+    <button class="mini del ${askDel === h.id ? 'ask' : ''}" data-md="${h.id}" aria-label="Delete">${askDel === h.id ? 'Delete?' : '🗑'}</button>
+  </div>`).join('') : '<div class="empty" style="padding:24px">No habits yet</div>';
+}
+function openManage() { askDel = null; drawManage(); openSheet('#manage'); }
+$('#addBtn').onclick = openManage;
+$('#mNew').onclick = () => openEdit(null, true);
+$('#mList').onclick = e => {
+  const ed = e.target.closest('[data-me]'), mv = e.target.closest('[data-mm]'), del = e.target.closest('[data-md]');
+  if (ed) { askDel = null; openEdit(ed.dataset.me, true); return; }
+  if (mv && !mv.disabled) {
+    const i = S.habits.findIndex(x => x.id === mv.dataset.id), j = i + +mv.dataset.mm;
+    [S.habits[i], S.habits[j]] = [S.habits[j], S.habits[i]];
+    askDel = null; save(); render(); drawManage(); buzz(8); return;
+  }
+  if (del) {
+    const id = del.dataset.md;
+    if (askDel !== id) { askDel = id; drawManage(); return; }   // first tap asks, second tap deletes
+    const h = S.habits.find(x => x.id === id);
+    S.habits = S.habits.filter(x => x.id !== id); delete S.log[id];
+    askDel = null; save(); render(); drawManage(); buzz([10, 30, 10]); toast(`${h.emoji} ${h.name} deleted`);
+  }
+};
 
 /* ---------- menu ---------- */
 $('#menuBtn').onclick = () => { $('#petNameInp').value = S.petName || ''; openSheet('#menu'); };
@@ -782,7 +976,7 @@ $('#importFile').onchange = e => {
       const d = JSON.parse(r.result);
       if (!d || !Array.isArray(d.habits) || typeof d.log !== 'object') throw 0;
       if (!confirm(`Replace current data with backup (${d.habits.length} habits)?`)) return;
-      S = d; save(); closeSheets(); render(); toast('Backup restored ✓');
+      S = d; norm(); save(); closeSheets(); render(); toast('Backup restored ✓');
     } catch (err) { alert('That file is not a valid habits backup.'); }
   };
   r.readAsText(f); e.target.value = '';
@@ -795,7 +989,7 @@ $('#presetBtn').onclick = () => {
 };
 $('#resetBtn').onclick = () => {
   if (!confirm('Delete ALL habits and history? This cannot be undone.')) return;
-  S = {habits: PRESETS.slice(0, DEFAULT_COUNT).map(mk), log: {}}; save(); closeSheets(); cur = today(); render();
+  S = {habits: PRESETS.slice(0, DEFAULT_COUNT).map(mk), log: {}}; norm(); save(); closeSheets(); cur = today(); render();
 };
 
 /* ---------- day rollover & offline ---------- */
@@ -808,6 +1002,185 @@ setInterval(checkDay, 60000);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 render();
+</script>
+
+<!-- 3D mascot (three.js). If anything fails (offline first visit, no WebGL) the emoji/PNG mascot stays. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const MODEL = 'mascot/kitten.glb';
+const IDLE = 'Idle_03';
+// accessory fitting (fractions of the head radius / head height); tweak if items sit wrong
+const A_EYE = .42, NECK_DY = .1;
+// app action -> clip in the GLB. start/dur in seconds; loop repeats the clip until dur is over.
+const ACTIONS = {
+  tick:  { clip: 'Clapping_Run', start: 2.7, dur: 3.2 },        // clapping happens 2.8–11.5 s
+  drink: { clip: 'Stand_and_Drink', start: 1.6, dur: 4.6 },     // cup at the mouth 2.5–5.5 s
+  done:  { clip: 'Cheer_with_Both_Hands_Up', loop: true, dur: 3.6 },
+  party: { clip: 'Happy_jump_f', start: 0.4, dur: 5.5 },
+  wave:  { clip: 'Wave_One_Hand', start: 0, dur: 4 },
+  look:  { clip: 'Short_Breathe_and_Look_Around', start: 0, dur: 7.8 },
+};
+
+const host = document.getElementById('petBody');
+try {
+  const canvas = document.createElement('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9c9c2, 2.4));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(1, 2, 3); scene.add(sun);
+
+  const gltf = await new GLTFLoader().loadAsync(MODEL);
+  const model = gltf.scene; scene.add(model);
+  model.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+
+  // frame the model: feet near the bottom, head room for jumps
+  model.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const camera = new THREE.PerspectiveCamera(30, 1, size.y / 100, size.y * 100);
+  const viewH = size.y * 1.16, aimY = box.min.y + viewH / 2 - size.y * 0.04;
+  camera.position.set(mid.x, aimY, mid.z + (viewH / 2) / Math.tan(THREE.MathUtils.degToRad(15)));
+  camera.lookAt(mid.x, aimY, mid.z);
+
+  const mixer = new THREE.AnimationMixer(model);
+  const clips = Object.fromEntries(gltf.animations.map(c => [c.name, c]));
+  let current = null, backT = 0, idleT = 0;
+  function fade(name, loop, start) {
+    const a = mixer.clipAction(clips[name]);
+    a.reset(); a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); a.clampWhenFinished = true;
+    a.time = start || 0;
+    a.setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(.3).play();
+    if (current && current !== a) current.fadeOut(.3);
+    current = a;
+  }
+  function idle() {
+    fade(IDLE, true);
+    clearTimeout(idleT); idleT = setTimeout(() => play('look'), 15000 + Math.random() * 15000);
+  }
+  function play(name) {
+    const s = ACTIONS[name]; if (!s || !clips[s.clip]) return;
+    clearTimeout(backT); clearTimeout(idleT);
+    fade(s.clip, !!s.loop, s.start);
+    backT = setTimeout(idle, s.dur * 1000);
+  }
+
+  const resize = () => {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(host);
+  let onScreen = true;
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), .1);
+    if (!onScreen || document.hidden) return;
+    mixer.update(dt); renderer.render(scene, camera);
+  });
+
+  /* ---- accessories: measured on the bind pose, then attached to a bone so they follow every animation ---- */
+  const skinned = []; model.traverse(o => { if (o.isSkinnedMesh) skinned.push(o); });
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+  const bone = n => model.getObjectByName('mixamorig' + n);
+  const headB = bone('Head'), neckB = bone('Neck');
+  model.updateMatrixWorld(true);                             // still the rest pose: no animation has run yet
+  const restInv = { head: headB.matrixWorld.clone().invert(), neck: neckB.matrixWorld.clone().invert() };
+  const ray = new THREE.Raycaster(), far = size.y * 3;
+  const hit = (o, d) => { ray.set(o, d); const h = ray.intersectObjects(skinned, false)[0]; return h ? h.point.clone() : null; };
+  const hp = headB.getWorldPosition(V()), np = neckB.getWorldPosition(V());
+  const top = hit(V(hp.x, hp.y + far, hp.z), V(0, -1, 0)) || bone('HeadTop_End').getWorldPosition(V());
+  const midY = hp.y + (top.y - hp.y) * .5;
+  const side = hit(V(hp.x + far, midY, hp.z), V(-1, 0, 0));
+  const hr = side ? side.x - hp.x : size.y * .2;                     // head radius
+  const eyeY = hp.y + (top.y - hp.y) * A_EYE;
+  const face = hit(V(hp.x, eyeY, hp.z + far), V(0, 0, -1)) || V(hp.x, eyeY, hp.z + hr);
+  const A = { top, hp, hr, face, eyeY, neck: V(np.x, np.y + NECK_DY * hr, np.z) };
+
+  // Accessory GLBs (mascot/acc/<id>.glb, made with tools/optimize_acc.py: centered, Y up, front = +Z).
+  // FIT per item, in head radii (hr): w = width, at = anchor, x/y/z = offset, rx/ry/rz = rotation in radians, lens = see-through lenses.
+  //   top:  item's bottom sits at the top of the head    face: item's front sits just in front of the face, at eye height
+  //   neck: item centered on the neck
+  const FIT = {
+    partyhat: { at: 'top',  w: .62, x: .15, y: -.28, rz: -.25 },
+    bow:      { at: 'top',  w: .85, x: .42, y: -.6, z: .55, rx: .2, rz: -.5 },
+    flowers:  { at: 'top',  w: 1.5, y: -.38, rx: -.12 },
+    crown:    { at: 'top',  w: .95, y: -.25, rz: -.1 },
+    tophat:   { at: 'top',  w: 1.0, y: -.3, rz: -.12 },
+    beanie:   { at: 'top',  w: 1.6, y: -.8 },
+    glasses:  { at: 'face', w: 1.5, y: -.15, lens: true },
+    hearts:   { at: 'face', w: 1.35, y: -.3 },
+    readers:  { at: 'face', w: 1.5, y: -.17, lens: true },
+    star:     { at: 'face', w: 1.45, y: -.12 },
+    mustache: { at: 'face', w: .85, y: -.47 },
+    scarf:    { at: 'neck', w: 1.55, y: -.12, z: .05 },
+    bell:     { at: 'neck', w: 1.45, y: -.14, z: .1, rx: .12 },
+    bowtie:   { at: 'neck', w: .75, z: .8, y: -.1 },
+    dollar:   { at: 'neck', w: .9, z: .6, y: -.5, rx: -.3 },
+    lchain:   { at: 'neck', w: .9, z: .6, y: -.5, rx: -.3 },
+  };
+  const loader = new GLTFLoader(), cache = {};
+  const loadAcc = id => cache[id] || (cache[id] = loader.loadAsync(`mascot/acc/${id}.glb`).then(g => {
+    g.scene.traverse(o => { if (o.isMesh) { o.geometry.computeVertexNormals(); o.frustumCulled = false; if (FIT[id] && FIT[id].lens) seeThrough(o.material); } });
+    return g.scene;
+  }));
+  // glasses: make the light lens colors in the texture see-through (frame stays solid) so the eyes show
+  function seeThrough(m) {
+    const img = m.map && m.map.image; if (!img) return;
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const lens = p[i + 1] > 150 && p[i + 1] > p[i] + 20;          // bright, greener/bluer than red
+      p[i] = p[i + 1] = p[i + 2] = lens ? 60 : 255;                  // alphaMap reads this as opacity
+    }
+    x.putImageData(d, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.flipY = m.map.flipY;
+    m.alphaMap = t; m.transparent = true; m.needsUpdate = true;
+  }
+  // returns the item placed in rest-pose world space
+  async function build(id) {
+    const f = FIT[id]; if (!f) return null;
+    const src = await loadAcc(id), item = src.clone();
+    const bb = new THREE.Box3().setFromObject(item), sz = bb.getSize(V());
+    const k = f.w * hr / sz.x; item.scale.setScalar(k);
+    const holder = new THREE.Group(); holder.add(item);
+    holder.rotation.set(f.rx || 0, f.ry || 0, f.rz || 0);
+    const p = V((f.x || 0) * hr, (f.y || 0) * hr, (f.z || 0) * hr);
+    if (f.at === 'top') p.add(V(A.hp.x, A.top.y + sz.y * k / 2, A.hp.z));
+    else if (f.at === 'face') p.add(V(A.hp.x, A.eyeY, A.face.z + hr * .12 - sz.z * k / 2));   // front of the item just in front of the face
+    else p.add(A.neck);
+    holder.position.copy(p);
+    return holder;
+  }
+  const worn = {}, want = {};
+  function setEquip(eq) {
+    for (const cat of ['head', 'face', 'neck']) {
+      const id = (eq && eq[cat]) || null;
+      if (want[cat] === id) continue;
+      want[cat] = id;
+      if (worn[cat]) { worn[cat].removeFromParent(); worn[cat] = null; }
+      if (!id) continue;
+      build(id).then(obj => {
+        if (!obj || want[cat] !== id) return;              // changed again while loading
+        // rest-pose world space -> the bone's local space, so it follows the bone from then on
+        const b = cat === 'neck' ? 'neck' : 'head';
+        obj.updateMatrix();
+        new THREE.Matrix4().multiplyMatrices(restInv[b], obj.matrix).decompose(obj.position, obj.quaternion, obj.scale);
+        (b === 'neck' ? neckB : headB).add(obj);
+        worn[cat] = obj;
+      }).catch(e => console.warn('accessory', id, e));
+    }
+  }
+
+  host.appendChild(canvas); host.classList.add('is3d'); resize(); idle();
+  window.pet3d = { play, setEquip, clips: Object.keys(clips), ACTIONS, FIT, mixer, refit() { const e = {...want}; for (const c in want) want[c] = undefined; setEquip(e); } };
+  if (window.getEquip) setEquip(window.getEquip());
+} catch (e) { console.warn('3D mascot unavailable, using fallback', e); }
 </script>
 </body>
 </html>

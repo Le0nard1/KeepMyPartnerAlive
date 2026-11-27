@@ -4,7 +4,8 @@ A small habit tracker that runs in the browser and can be added to the home scre
 
 - Daily, weekly (x times per week, every 1–4 weeks) and custom-day habits (e.g. Mon/Wed/Fri)
 - Counter habits: one big ＋ button, e.g. 💧 8 × 250 ml = 2 L, with sparkles on every tap
-- Small **−** (reduce) and **↻** (redo) buttons next to the big button
+- Small **−** (reduce) and **↺** (reset to 0) buttons next to the big button
+- The **+** button opens your habit list: add new ones, edit, reorder or delete existing ones
 - Week strip with a progress ring for each day; tap a past day to fill in what you forgot
 - Mascot that reacts to today's progress, streaks 🔥, suggested habits
 - Color palettes (Peach, Pastel, Pink, Green), backup export/import (in the ⋯ menu)
