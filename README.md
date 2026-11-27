@@ -11,23 +11,23 @@ A small habit tracker that runs in the browser and can be added to the home scre
 
 ## Host on GitHub Pages (as a second site next to an existing one)
 
-Every repository can have its own Pages site. If `Le0nard1.github.io` is the existing website, a repo named `habits` is served at **https://le0nard1.github.io/habits/** and doesn't touch the other site.
+Every repository can have its own Pages site. If `Le0nard1.github.io` is the existing website, this repo (`KeepMyPartnerAlive`) is served at **https://le0nard1.github.io/KeepMyPartnerAlive/** and doesn't touch the other site.
 
-1. On GitHub: **New repository** → name `habits` → Public → *Create repository* (no README).
+1. On GitHub: **New repository** → name `KeepMyPartnerAlive` → Public → *Create repository* (no README).
 2. Push this folder:
    ```
    git init
    git add .
    git commit -m "Habits app"
    git branch -M main
-   git remote add origin https://github.com/Le0nard1/habits.git
+   git remote add origin https://github.com/Le0nard1/KeepMyPartnerAlive.git
    git push -u origin main
    ```
    (Or on the web: *uploading an existing file* → drag in `index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, `mascot/` → commit.)
 3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
-4. After about a minute it's live at `https://le0nard1.github.io/habits/`.
+4. After about a minute it's live at `https://le0nard1.github.io/KeepMyPartnerAlive/`.
 
-If the existing website uses a custom domain, the new site is served under that domain instead, e.g. `https://yourdomain.com/habits/`.
+If the existing website uses a custom domain, the new site is served under that domain instead, e.g. `https://yourdomain.com/KeepMyPartnerAlive/`.
 
 ## Cloud sync with Supabase (optional, free)
 

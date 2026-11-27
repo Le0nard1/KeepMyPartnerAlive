@@ -3,7 +3,7 @@
 Habit tracker web app (PWA) for my girlfriend, inspired by the iOS app "Habit". Hosted on GitHub Pages and added to her iPhone home screen through Safari.
 
 ## Constraints
-- No build step, no framework. Plain HTML/CSS/JS so it deploys to GitHub Pages as-is (planned: https://le0nard1.github.io/habits/).
+- No build step, no framework. Plain HTML/CSS/JS so it deploys to GitHub Pages as-is (repo Le0nard1/KeepMyPartnerAlive → https://le0nard1.github.io/KeepMyPartnerAlive/).
 - All app code lives in a single `index.html` (CSS in `<style>`, JS in `<script>`).
 - Data is always stored in `localStorage` under key `habits.v1`. Optional cloud sync: Supabase (config `SUPABASE_URL`/`SUPABASE_KEY` at top of the script; empty = device-only). supabase-js is loaded from jsdelivr only when configured. Each device signs in anonymously; table `habit_data` (user_id, data jsonb, updated_at) holds the whole `S` per user, last write wins by `S.updatedAt`. Later: accounts by linking an email to the anonymous user.
 - Mobile-first (iPhone): safe-area insets, inputs at 16px or larger (prevents iOS zoom), dark mode through `prefers-color-scheme`.
